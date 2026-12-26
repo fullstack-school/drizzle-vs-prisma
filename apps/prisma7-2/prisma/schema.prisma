@@ -1,0 +1,57 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OrderStatus {
+  placed
+  cancelled
+}
+
+model Product {
+  id         Int         @id @default(autoincrement())
+  name       String
+  priceCents Int
+  stock      Int
+  orderItems OrderItem[]
+}
+
+model Customer {
+  id     Int     @id @default(autoincrement())
+  name   String
+  email  String  @unique
+  orders Order[]
+}
+
+model Order {
+  id         Int         @id @default(autoincrement())
+  status     OrderStatus @default(placed)
+  createdAt  DateTime    @default(now()) @db.Timestamptz(3)
+  /// Sum of quantity * unitPriceCents. Items never change, so it is fixed at creation.
+  totalCents BigInt
+  customerId Int
+  customer   Customer    @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  items      OrderItem[]
+
+  @@index([createdAt, id])
+  @@index([customerId, createdAt, id])
+  @@index([status, createdAt, id])
+}
+
+model OrderItem {
+  id             Int     @id @default(autoincrement())
+  quantity       Int
+  unitPriceCents Int
+  orderId        Int
+  order          Order   @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  productId      Int
+  product        Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@index([productId])
+}

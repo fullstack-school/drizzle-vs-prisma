@@ -1,0 +1,60 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+enum OrderStatus {
+  @@type("pg/text@1")
+  Placed    = "placed"
+  Cancelled = "cancelled"
+}
+
+model Product {
+  id         BigInt(as: number) @id @default(autoincrement())
+  name       String
+  priceCents Int
+  stock      Int
+  orderItems OrderItem[]
+
+  @@check(expression: sql`"priceCents" >= 0`, name: "product_price_not_negative")
+  @@check(expression: sql`"stock" >= 0`, name: "product_stock_not_negative")
+}
+
+model Customer {
+  id     BigInt(as: number) @id @default(autoincrement())
+  name   String
+  email  String             @unique
+  orders Order[]
+}
+
+model Order {
+  id         BigInt(as: number) @id @default(autoincrement())
+  customerId BigInt(as: number)
+  status     OrderStatus        @default(Placed)
+  // Items never change after the order is placed, so the total is stored once.
+  totalCents BigInt(as: number)
+  createdAt  DateTime           @default(now())
+
+  customer Customer    @relation(fields: [customerId], references: [id], onDelete: Restrict, index: "order_customer_newest")
+  items    OrderItem[]
+
+  // One index per way of listing orders, each ending in the sort key.
+  @@index([createdAt, id], name: "order_newest")
+  @@index([customerId, createdAt, id], name: "order_customer_newest")
+  @@index([status, createdAt, id], name: "order_status_newest")
+}
+
+model OrderItem {
+  id             BigInt(as: number) @id @default(autoincrement())
+  orderId        BigInt(as: number)
+  productId      BigInt(as: number)
+  quantity       Int
+  unitPriceCents Int
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@check(expression: sql`"quantity" > 0`, name: "order_item_quantity_positive")
+}

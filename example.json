@@ -1,0 +1,13 @@
+{
+  "name": "drizzle-vs-prisma",
+  "title": "Drizzle vs Prisma 8 when Claude Code writes the queries",
+  "article": "https://fullstack.school/drizzle-vs-prisma/",
+  "measured": {
+    "on": "26 Dec 2026 · Claude Code 2.1.358, Opus 5.6 · Drizzle 0.45.4, Prisma 8.0.1 and 7.10.1 · Postgres 18",
+    "items": [
+      { "value": "12 of 12", "label": "orders APIs Claude Code built that passed all 16 hidden checks, whichever ORM they used" }
+    ]
+  },
+  "tryInXano": false,
+  "proves": "One orders API built twelve times by Claude Code on Drizzle and Prisma, checked by hidden tests, with every SQL statement counted."
+}

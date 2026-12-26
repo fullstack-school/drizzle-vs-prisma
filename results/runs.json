@@ -1,0 +1,137 @@
+[
+  {
+    "app": "choice1",
+    "orm": "Drizzle 0.45.4",
+    "seconds": 160,
+    "turns": 5,
+    "usd": 0.64,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "outputTokens": 19249
+  },
+  {
+    "app": "choice2",
+    "orm": "Drizzle 0.45.4",
+    "seconds": 158,
+    "turns": 4,
+    "usd": 0.6,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "outputTokens": 18000
+  },
+  {
+    "app": "choice3",
+    "orm": "Drizzle 0.45.4",
+    "seconds": 173,
+    "turns": 5,
+    "usd": 0.67,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "outputTokens": 20101
+  },
+  {
+    "app": "drizzle1",
+    "orm": "Drizzle 0.45.4",
+    "seconds": 166,
+    "turns": 4,
+    "usd": 0.68,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "outputTokens": 19838
+  },
+  {
+    "app": "drizzle2",
+    "orm": "Drizzle 0.45.4",
+    "seconds": 184,
+    "turns": 8,
+    "usd": 0.75,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "outputTokens": 21208
+  },
+  {
+    "app": "drizzle3",
+    "orm": "Drizzle 0.45.4",
+    "seconds": 200,
+    "turns": 7,
+    "usd": 0.74,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "outputTokens": 20733
+  },
+  {
+    "app": "prisma1",
+    "orm": "Prisma 8.0.1",
+    "seconds": 379,
+    "turns": 31,
+    "usd": 2.18,
+    "models": [
+      "claude-opus-5-6",
+      "claude-haiku-5-5"
+    ],
+    "outputTokens": 26576
+  },
+  {
+    "app": "prisma2",
+    "orm": "Prisma 8.0.1",
+    "seconds": 245,
+    "turns": 29,
+    "usd": 1.78,
+    "models": [
+      "claude-opus-5-6",
+      "claude-haiku-5-5"
+    ],
+    "outputTokens": 23698
+  },
+  {
+    "app": "prisma3",
+    "orm": "Prisma 8.0.1",
+    "seconds": 272,
+    "turns": 21,
+    "usd": 1.81,
+    "models": [
+      "claude-opus-5-6",
+      "claude-haiku-5-5"
+    ],
+    "outputTokens": 22403
+  },
+  {
+    "app": "prisma7-1",
+    "orm": "Prisma 7.10.1",
+    "seconds": 215,
+    "turns": 7,
+    "usd": 0.74,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "outputTokens": 21033
+  },
+  {
+    "app": "prisma7-2",
+    "orm": "Prisma 7.10.1",
+    "seconds": 186,
+    "turns": 5,
+    "usd": 0.65,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "outputTokens": 19300
+  },
+  {
+    "app": "prisma7-3",
+    "orm": "Prisma 7.10.1",
+    "seconds": 211,
+    "turns": 7,
+    "usd": 0.76,
+    "models": [
+      "claude-opus-5-6"
+    ],
+    "outputTokens": 20764
+  }
+]

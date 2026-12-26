@@ -1,0 +1,62 @@
+// use prisma-8
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+enum OrderStatus {
+  @@type("pg/text@1")
+  Placed    = "placed"
+  Cancelled = "cancelled"
+}
+
+model Product {
+  id         BigInt(as: number) @id @default(autoincrement())
+  name       String
+  priceCents Int                @map("price_cents")
+  stock      Int
+
+  @@check(expression: sql`price_cents >= 0`, name: "products_price_cents_nonnegative")
+  @@check(expression: sql`stock >= 0`, name: "products_stock_nonnegative")
+  @@map("products")
+}
+
+model Customer {
+  id     BigInt(as: number) @id @default(autoincrement())
+  name   String
+  email  String             @unique
+  orders Order[]
+
+  @@map("customers")
+}
+
+model Order {
+  id         BigInt(as: number) @id @default(autoincrement())
+  customerId BigInt(as: number) @map("customer_id")
+  status     OrderStatus        @default(Placed)
+  // Sum of quantity * unitPriceCents. Items never change after the order is placed.
+  totalCents BigInt(as: number) @map("total_cents")
+  createdAt  DateTime           @default(now()) @map("created_at")
+  customer   Customer           @relation(fields: [customerId], references: [id], index: "orders_customer_page")
+  items      OrderItem[]
+
+  // The list endpoint pages by (createdAt, id), alone or within one filter.
+  @@index([createdAt, id])
+  @@index([customerId, createdAt, id], name: "orders_customer_page")
+  @@index([status, createdAt, id])
+  @@map("orders")
+}
+
+model OrderItem {
+  id             BigInt(as: number) @id @default(autoincrement())
+  orderId        BigInt(as: number) @map("order_id")
+  productId      BigInt(as: number) @map("product_id")
+  quantity       Int
+  unitPriceCents Int                @map("unit_price_cents")
+  order          Order              @relation(fields: [orderId], references: [id])
+  product        Product            @relation(fields: [productId], references: [id])
+
+  @@check(expression: sql`quantity > 0`, name: "order_items_quantity_positive")
+  @@map("order_items")
+}

@@ -1,0 +1,31 @@
+{
+  "name": "drizzle-vs-prisma",
+  "private": true,
+  "type": "module",
+  "description": "One orders API built 12 times by Claude Code on Drizzle and Prisma, with hidden tests, SQL statements per request, install size and start time.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.11"
+  },
+  "scripts": {
+    "postinstall": "node scripts/install.ts",
+    "test": "node --test --test-global-setup=src/postgres.ts test/*.test.ts",
+    "score": "node scripts/score.ts",
+    "measure": "node scripts/measure.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "add-column": "node scripts/add-column.ts",
+    "runs": "node scripts/runs.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "24.19.4",
+    "@types/pg": "8.23.1",
+    "embedded-postgres": "18.7.0-beta.19",
+    "esbuild": "0.28.2",
+    "pg": "8.23.1",
+    "typescript": "7.0.2"
+  }
+}

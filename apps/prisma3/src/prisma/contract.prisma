@@ -1,0 +1,61 @@
+// use prisma-8
+
+capabilities {
+  +postgres15
+  +postgresDriver
+}
+
+enum OrderStatus {
+  @@type("pg/text@1")
+  placed    = "placed"
+  cancelled = "cancelled"
+}
+
+model Product {
+  id         BigInt(as: number) @id @default(autoincrement())
+  name       String
+  priceCents Int
+  stock      Int
+  orderItems OrderItem[]
+
+  @@check(expression: sql`"priceCents" >= 0`, name: "products_price_not_negative")
+  @@check(expression: sql`stock >= 0`, name: "products_stock_not_negative")
+  @@map("products")
+}
+
+model Customer {
+  id     BigInt(as: number) @id @default(autoincrement())
+  name   String
+  email  String             @unique
+  orders Order[]
+
+  @@map("customers")
+}
+
+model Order {
+  id         BigInt(as: number) @id @default(autoincrement())
+  customerId BigInt(as: number)
+  customer   Customer           @relation(fields: [customerId], references: [id], index: false)
+  status     OrderStatus        @default(placed)
+  // Sum of quantity * unitPriceCents. Items never change once the order exists.
+  totalCents BigInt(as: number)
+  createdAt  DateTime           @default(now())
+  items      OrderItem[]
+
+  @@index([sort(createdAt, Desc), sort(id, Desc)])
+  @@index([customerId, sort(createdAt, Desc), sort(id, Desc)])
+  @@map("orders")
+}
+
+model OrderItem {
+  id             BigInt(as: number) @id @default(autoincrement())
+  orderId        BigInt(as: number)
+  order          Order              @relation(fields: [orderId], references: [id])
+  productId      BigInt(as: number)
+  product        Product            @relation(fields: [productId], references: [id])
+  quantity       Int
+  unitPriceCents Int
+
+  @@check(expression: sql`quantity > 0`, name: "order_items_quantity_positive")
+  @@map("order_items")
+}
