@@ -54,7 +54,9 @@ reader:
 ```ts
 // Client messages are a type byte, a 4-byte length and a body. Q runs SQL as it is. P prepares a statement,
 // B binds it to a portal, and E runs the portal, so each E counts once, with the SQL its P carried.
-export function statementReader(record: (sql: string) => void) {
+// Empty queries are skipped: Prisma 8 sends one now and then, and it isn't a statement.
+export function statementReader(onStatement: (sql: string) => void) {
+  const record = (sql: string) => sql.trim() && onStatement(sql);
   const prepared = new Map<string, string>();
   const portals = new Map<string, string>();
   let started = false;
@@ -98,7 +100,8 @@ Then send the same request with a small list and a large one. If the count grows
 - Each app passes the 16 checks, among them 20 simultaneous orders for a stock of 5 and 10 simultaneous cancels.
 - Each app lists 50 orders with as many statements as it lists 5.
 - The checks can fail: one app with its row lock removed oversells and is caught.
-- The proxy counts plain, parameterized and prepared statements, and messages split across packets.
+- The proxy counts plain, parameterized and prepared statements, reads messages split across packets and skips empty
+  queries.
 
 ## Limits
 

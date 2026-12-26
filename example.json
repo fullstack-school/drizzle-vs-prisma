@@ -3,9 +3,20 @@
   "title": "Drizzle vs Prisma 8 when Claude Code writes the queries",
   "article": "https://fullstack.school/drizzle-vs-prisma/",
   "measured": {
-    "on": "26 Dec 2026 · Claude Code 2.1.358, Opus 5.6 · Drizzle 0.45.4, Prisma 8.0.1 and 7.10.1 · Postgres 18",
+    "on": "26 Dec 2026 · GitHub ubuntu-24.04 (image 20261129.29.1), Intel Xeon 6975P-C, 4 vCPU · Node 24.22.3 · Postgres 18.7 · Drizzle 0.45.4, Prisma 8.0.1 and 7.10.1 · apps by Claude Code 2.1.358, Opus 5.6",
     "items": [
-      { "value": "12 of 12", "label": "orders APIs Claude Code built that passed all 16 hidden checks, whichever ORM they used" }
+      {
+        "value": "12 of 12",
+        "label": "orders APIs that passed all 16 hidden checks: six on Drizzle, three on Prisma 8, three on Prisma 7"
+      },
+      {
+        "value": "8 vs 17",
+        "label": "SQL statements to place a 10-product order, Drizzle against Prisma 8; Prisma 7 sent 20"
+      },
+      {
+        "value": "$1.78 to $2.18",
+        "label": "per Prisma 8 build at list price, against $0.60 to $0.76 for every other build"
+      }
     ]
   },
   "tryInXano": false,

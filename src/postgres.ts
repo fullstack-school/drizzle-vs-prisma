@@ -2,16 +2,17 @@
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import EmbeddedPostgres from 'embedded-postgres';
+import type EmbeddedPostgres from 'embedded-postgres';
 
 let server: EmbeddedPostgres | undefined;
 let databaseDir = '';
 
 export async function globalSetup() {
   if (process.env.DATABASE_URL) return;
+  const { default: Embedded } = await import('embedded-postgres');
   databaseDir = mkdtempSync(join(tmpdir(), 'pg-'));
   const port = 5544;
-  server = new EmbeddedPostgres({
+  server = new Embedded({
     databaseDir,
     port,
     user: 'postgres',

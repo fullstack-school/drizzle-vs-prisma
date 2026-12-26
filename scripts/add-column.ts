@@ -69,7 +69,8 @@ for (const { app, schema, before, column, commands } of changes) {
     for (const command of commands)
       execFileSync('sh', ['-c', command], { cwd: dir, env, stdio: ['ignore', 'pipe', 'pipe'] });
     git('add', '-A');
-    console.log(`\n${app}: ${commands.join(' && ')}`);
+    console.log(`\n${app}`);
+    for (const command of commands) console.log(`       $ ${command}`);
     for (const line of git('diff', '--cached', '--numstat').trim().split('\n')) {
       const [added, removed, file] = line.split('\t');
       const short = file?.replace(/[0-9a-f]{64}/, '<hash>').replace(/\d{8}T?\d{4,6}_/, '<time>_');

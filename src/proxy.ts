@@ -9,7 +9,9 @@ const after = (body: Buffer, from: number) => body.indexOf(0, from) + 1;
 // #region reader
 // Client messages are a type byte, a 4-byte length and a body. Q runs SQL as it is. P prepares a statement,
 // B binds it to a portal, and E runs the portal, so each E counts once, with the SQL its P carried.
-export function statementReader(record: (sql: string) => void) {
+// Empty queries are skipped: Prisma 8 sends one now and then, and it isn't a statement.
+export function statementReader(onStatement: (sql: string) => void) {
+  const record = (sql: string) => sql.trim() && onStatement(sql);
   const prepared = new Map<string, string>();
   const portals = new Map<string, string>();
   let started = false;

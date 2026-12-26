@@ -1,0 +1,230 @@
+[
+  {
+    "app": "choice1",
+    "mb": 33,
+    "mbWithoutCli": 33,
+    "bundleKb": 1428,
+    "files": 392,
+    "start": {
+      "median": 516,
+      "min": 501,
+      "max": 533
+    },
+    "startBundled": {
+      "median": 120,
+      "min": 114,
+      "max": 128
+    },
+    "list": 1.57,
+    "place": 3.37
+  },
+  {
+    "app": "choice2",
+    "mb": 33,
+    "mbWithoutCli": 33,
+    "bundleKb": 1428,
+    "files": 392,
+    "start": {
+      "median": 510,
+      "min": 501,
+      "max": 530
+    },
+    "startBundled": {
+      "median": 120,
+      "min": 115,
+      "max": 129
+    },
+    "list": 1.49,
+    "place": 3.22
+  },
+  {
+    "app": "choice3",
+    "mb": 33,
+    "mbWithoutCli": 33,
+    "bundleKb": 1428,
+    "files": 392,
+    "start": {
+      "median": 511,
+      "min": 500,
+      "max": 532
+    },
+    "startBundled": {
+      "median": 118,
+      "min": 114,
+      "max": 126
+    },
+    "list": 1.51,
+    "place": 3.36
+  },
+  {
+    "app": "drizzle1",
+    "mb": 33,
+    "mbWithoutCli": 33,
+    "bundleKb": 1428,
+    "files": 392,
+    "start": {
+      "median": 512,
+      "min": 498,
+      "max": 534
+    },
+    "startBundled": {
+      "median": 119,
+      "min": 116,
+      "max": 124
+    },
+    "list": 1.44,
+    "place": 3.2
+  },
+  {
+    "app": "drizzle2",
+    "mb": 33,
+    "mbWithoutCli": 33,
+    "bundleKb": 1429,
+    "files": 392,
+    "start": {
+      "median": 512,
+      "min": 501,
+      "max": 531
+    },
+    "startBundled": {
+      "median": 120,
+      "min": 116,
+      "max": 124
+    },
+    "list": 1.55,
+    "place": 3.25
+  },
+  {
+    "app": "drizzle3",
+    "mb": 33,
+    "mbWithoutCli": 33,
+    "bundleKb": 1429,
+    "files": 392,
+    "start": {
+      "median": 511,
+      "min": 500,
+      "max": 549
+    },
+    "startBundled": {
+      "median": 119,
+      "min": 115,
+      "max": 128
+    },
+    "list": 1.51,
+    "place": 3.28
+  },
+  {
+    "app": "prisma1",
+    "mb": 426,
+    "mbWithoutCli": 109,
+    "bundleKb": 2247,
+    "files": 631,
+    "start": {
+      "median": 629,
+      "min": 619,
+      "max": 643
+    },
+    "startBundled": {
+      "median": 438,
+      "min": 428,
+      "max": 449
+    },
+    "list": 1.97,
+    "place": 5.19
+  },
+  {
+    "app": "prisma2",
+    "mb": 426,
+    "mbWithoutCli": 109,
+    "bundleKb": 2247,
+    "files": 631,
+    "start": {
+      "median": 628,
+      "min": 614,
+      "max": 645
+    },
+    "startBundled": {
+      "median": 439,
+      "min": 432,
+      "max": 457
+    },
+    "list": 1.95,
+    "place": 4.79
+  },
+  {
+    "app": "prisma3",
+    "mb": 426,
+    "mbWithoutCli": 109,
+    "bundleKb": 2247,
+    "files": 631,
+    "start": {
+      "median": 632,
+      "min": 613,
+      "max": 655
+    },
+    "startBundled": {
+      "median": 441,
+      "min": 432,
+      "max": 451
+    },
+    "list": 1.96,
+    "place": 5.44
+  },
+  {
+    "app": "prisma7-1",
+    "mb": 353,
+    "mbWithoutCli": 123,
+    "bundleKb": 6099,
+    "files": 297,
+    "start": {
+      "median": 294,
+      "min": 287,
+      "max": 305
+    },
+    "startBundled": {
+      "median": 232,
+      "min": 224,
+      "max": 246
+    },
+    "list": 1.64,
+    "place": 3.56
+  },
+  {
+    "app": "prisma7-2",
+    "mb": 353,
+    "mbWithoutCli": 123,
+    "bundleKb": 6099,
+    "files": 297,
+    "start": {
+      "median": 296,
+      "min": 285,
+      "max": 324
+    },
+    "startBundled": {
+      "median": 230,
+      "min": 219,
+      "max": 250
+    },
+    "list": 1.65,
+    "place": 4.02
+  },
+  {
+    "app": "prisma7-3",
+    "mb": 353,
+    "mbWithoutCli": 123,
+    "bundleKb": 6099,
+    "files": 297,
+    "start": {
+      "median": 297,
+      "min": 284,
+      "max": 321
+    },
+    "startBundled": {
+      "median": 230,
+      "min": 220,
+      "max": 245
+    },
+    "list": 1.63,
+    "place": 3.61
+  }
+]

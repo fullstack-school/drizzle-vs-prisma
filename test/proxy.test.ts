@@ -28,6 +28,13 @@ test('a plain query and a query with parameters count once each', () =>
     assert.deepEqual(take(), ['select 1', 'select $1::int']);
   }));
 
+test('an empty query is not counted', () =>
+  proxied(async (client, take) => {
+    take();
+    await client.query('');
+    assert.deepEqual(take(), []);
+  }));
+
 test('a named prepared statement counts every time it runs, not only when it is prepared', () =>
   proxied(async (client, take) => {
     take();
